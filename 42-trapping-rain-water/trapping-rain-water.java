@@ -1,32 +1,26 @@
-
-import java.util.*;
-
 class Solution {
     public int trap(int[] H) {
         int n = H.length;
-        int ans = 0;
 
-        Stack<Integer> st = new Stack<>();
+        int left = 0;
+        int right = n - 1;
 
-        for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && H[i] > H[st.peek()]) {
-                int bottom = st.pop();
+        int leftMax = 0;
+        int rightMax = 0;
 
-                if (st.isEmpty()) {
-                    break;
-                }
+        int totalWater = 0;
 
-                int width = i - st.peek() - 1;
-
-                int height = Math.min(H[i], H[st.peek()])
-                           - H[bottom];
-
-                ans += width * height;
+        while (left < right) {
+            if (H[left] < H[right]) {
+                leftMax = Math.max(leftMax, H[left]);
+                totalWater += leftMax - H[left];
+                left++;
+            } else {
+                rightMax = Math.max(rightMax, H[right]);
+                totalWater += rightMax - H[right];
+                right--;
             }
-
-            st.push(i);
         }
-
-        return ans;
+        return totalWater;
     }
 }
