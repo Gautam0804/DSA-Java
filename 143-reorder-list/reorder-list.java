@@ -8,7 +8,7 @@ class Solution {
         ListNode slow = head;
         ListNode fast = head;
 
-        while (fast != null && fast.next != null) {
+        while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
@@ -17,12 +17,13 @@ class Solution {
         slow.next = null;
 
         ListNode prev = null;
+        ListNode curr = second;
 
-        while (second != null) {
-            ListNode next = second.next;
-            second.next = prev;
-            prev = second;
-            second = next;
+        while (curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
         }
 
         second = prev;
