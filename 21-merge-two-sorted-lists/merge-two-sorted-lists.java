@@ -10,44 +10,27 @@
  */
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ListNode ans = new ListNode(-1);
-        ListNode curr = ans;
+        ListNode l1 = list1;
+        ListNode l2 = list2;
 
-        while(list1 != null && list2 != null){
-            if(list1.val<=list2.val){
-                curr.next = list1;
-                list1 = list1.next;
+        ListNode dummy = new ListNode(0);
+        ListNode curr = dummy;
+
+        while(l1 != null && l2 != null){
+            if(l1.val <= l2.val){
+                curr.next = l1;
+                l1 = l1.next;
             }else{
-                curr.next = list2;
-                list2 = list2.next;
+                curr.next = l2;
+                l2 = l2.next;
             }
             curr = curr.next;
-
-            // if(list1 != null){
-            //     list1 = curr.next;
-            // }
-            
-            // if(list2 != null){
-            //     list2 = curr.next;
-            // }
         }
-        
-        while(list1 != null) {
-            curr.next = list1;
-            curr = curr.next;
-            list1 = list1.next;
+        if(l1 != null){
+            curr.next = l1;
+        }else{
+            curr.next = l2;
         }
-
-        while(list2 != null) {
-            curr.next = list2;
-            curr = curr.next;
-
-            list2 = list2.next;
-        }
-
-
-
-        return ans.next;
-        
+       return dummy.next;
     }
 }
