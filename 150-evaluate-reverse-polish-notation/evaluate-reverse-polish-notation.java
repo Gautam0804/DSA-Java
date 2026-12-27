@@ -1,40 +1,31 @@
 class Solution {
     public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
 
-        Stack<Integer> stack = new Stack<>();
-
-        for (String token : tokens) {
-
-            if (token.equals("+") ||
-                token.equals("-") ||
-                token.equals("*") ||
-                token.equals("/")) {
-
-                int b = stack.pop();
-                int a = stack.pop();
+        for(String token:tokens){
+            if(token.equals("+") ||
+            token.equals("-") || 
+            token.equals("*") ||
+            token.equals("/")){
+                int a = st.pop();
+                int b = st.pop();
 
                 int result = 0;
 
-                if (token.equals("+")) {
-                    result = a + b;
+                if(token.equals("+")){
+                    result = a+b;
+                }else if(token.equals("-")){
+                    result = b-a;
+                }else if(token.equals("*")){
+                    result = a*b;
+                }else{
+                    result = b/a;
                 }
-                else if (token.equals("-")) {
-                    result = a - b;
-                }
-                else if (token.equals("*")) {
-                    result = a * b;
-                }
-                else {
-                    result = a / b;
-                }
-
-                stack.push(result);
-
-            } else {
-                stack.push(Integer.parseInt(token));
+                st.push(result);
+            }else{
+                st.push(Integer.parseInt(token));
             }
         }
-
-        return stack.pop();
+        return st.pop();
     }
 }
