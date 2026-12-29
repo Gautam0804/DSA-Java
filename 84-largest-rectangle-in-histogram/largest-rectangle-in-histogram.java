@@ -1,51 +1,48 @@
-import java.util.Stack;
+
+import java.util.*;
 
 class Solution {
     public int largestRectangleArea(int[] heights) {
-        Stack<Integer> st = new Stack<>();
+
         int n = heights.length;
-
         int maxArea = 0;
-        int[] nsr = new int[n];
-        int[] nsl = new int[n];
 
-        // Next smaller right
-        for (int i = n - 1; i >= 0; i--) {
-
-            while (!st.isEmpty() && heights[st.peek()] >= heights[i]) {
-                st.pop();
-            }
-            if (st.isEmpty()) {
-                nsr[i] = n;
-            } else {
-                nsr[i] = st.peek();
-            }
-            st.push(i);
-        }
-
-        // Next smaller left
-
-          st = new Stack<>();
-          for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && heights[st.peek()] >= heights[i]) {
-                st.pop();
-            }
-            if (st.isEmpty()) {
-                nsl[i] = -1;
-            } else {
-                nsl[i] = st.peek();
-            }
-            st.push(i);
-        }
+        Stack<Integer> st = new Stack<>();
 
         for (int i = 0; i < n; i++) {
-            int height = heights[i];
-            int width = nsr[i] - nsl[i] - 1;
-            int currArea = height * width;
 
-            maxArea = Math.max(maxArea, currArea);
+            while (!st.isEmpty() &&
+                   heights[st.peek()] >= heights[i]) {
 
+                int height = heights[st.pop()];
+
+                int left = st.isEmpty() ? -1 : st.peek();
+                int right = i;
+
+                int width = right - left - 1;
+
+                int area = height * width;
+
+                maxArea = Math.max(maxArea, area);
+            }
+
+            st.push(i);
         }
+
+        while (!st.isEmpty()) {
+
+            int height = heights[st.pop()];
+
+            int left = st.isEmpty() ? -1 : st.peek();
+            int right = n;
+
+            int width = right - left - 1;
+
+            int area = height * width;
+
+            maxArea = Math.max(maxArea, area);
+        }
+
         return maxArea;
     }
 }
