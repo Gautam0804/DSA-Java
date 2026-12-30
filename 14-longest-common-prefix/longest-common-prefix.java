@@ -1,26 +1,20 @@
 class Solution {
     public String longestCommonPrefix(String[] strs) {
 
-        // Start with the first string as our prefix
-        String prefix = strs[0];
+        for(int i = 0; i < strs[0].length(); i++){
 
-        // Compare prefix with every other string
-        for (int i = 1; i < strs.length; i++) {
+            char ch = strs[0].charAt(i);
 
-            // Keep reducing prefix until the current
-            // string starts with the prefix
-            while (!strs[i].startsWith(prefix)) {
+            for(int j = 1; j < strs.length; j++){
 
-                // Remove the last character
-                prefix = prefix.substring(0, prefix.length() - 1);
+                if(i >= strs[j].length() ||
+                   strs[j].charAt(i) != ch){
 
-                // If nothing is common
-                if (prefix.length() == 0) {
-                    return "";
+                    return strs[0].substring(0, i);
                 }
             }
         }
 
-        return prefix;
+        return strs[0];
     }
 }
