@@ -1,26 +1,31 @@
 class Solution {
     public int trap(int[] H) {
+
         int n = H.length;
 
-        int left = 0;
-        int right = n - 1;
+        if (n == 0) return 0;
 
-        int leftMax = 0;
-        int rightMax = 0;
+        int[] leftMax = new int[n];
+        int[] rightMax = new int[n];
 
-        int totalWater = 0;
+        int maxWater = 0;
 
-        while (left < right) {
-            if (H[left] < H[right]) {
-                leftMax = Math.max(leftMax, H[left]);
-                totalWater += leftMax - H[left];
-                left++;
-            } else {
-                rightMax = Math.max(rightMax, H[right]);
-                totalWater += rightMax - H[right];
-                right--;
-            }
+        leftMax[0] = H[0];
+
+        for (int i = 1; i < n; i++) {
+            leftMax[i] = Math.max(leftMax[i-1], H[i]);
         }
-        return totalWater;
+
+        rightMax[n-1] = H[n-1];
+
+        for (int i = n-2; i >= 0; i--) {
+            rightMax[i] = Math.max(rightMax[i+1], H[i]);
+        }
+
+        for (int i = 0; i < n; i++) {
+            maxWater += Math.min(leftMax[i], rightMax[i]) - H[i];
+        }
+
+        return maxWater;
     }
 }
